@@ -1,0 +1,23 @@
+class Solution {
+    public int lastStoneWeight(int[] stones) {
+        PriorityQueue<Integer> pq=new PriorityQueue<>(
+            (a,b)->b-a
+        );//maxheap
+
+        for(int stone:stones){
+            pq.offer(stone);
+        }
+
+        while(!pq.isEmpty() && pq.size()>=2){
+            int y=pq.poll();
+            int x=pq.poll();
+
+            if(y>x){
+                pq.offer(y-x);
+            }
+        }
+
+        return pq.peek();
+
+    }
+}
